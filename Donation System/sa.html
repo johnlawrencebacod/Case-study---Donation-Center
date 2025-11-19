@@ -1,0 +1,87 @@
+<html>
+
+<head>
+<title>PCC Donation Center Login</title>
+<link rel="stylesheet" href="loginMA.css">
+<style>
+  /* Reset & body */
+  
+</style>
+</head>
+<body>
+
+<div class="login-container">
+
+  <!-- Logo -->
+  <div class="logo-circle">
+    <img src="c:\Donation System\pccima.png" alt="PCC Logo" />
+  </div>
+
+  <!-- Title -->
+  <h2 class="login-title">Pasig Catholic College<br/>Donation Center</h2>
+
+  <!-- Toggle between Manager and Donators -->
+  <div class="toggle-container">
+    <div id="toggle-manager" class="toggle-btn active">Manager</div>
+    <div id="toggle-donators" class="toggle-btn">Donators</div>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm" autocomplete="off">
+    <div class="form-input">
+      <input type="email" id="email" placeholder="johnmacdonald@gmail.com" required />
+    </div>
+    <div class="form-input" style="margin-bottom:5px;">
+      <input type="password" id="password" placeholder="Password" required />
+      
+    </div>
+    <button type="submit">CONTINUE</button>
+  </form>
+
+</div>
+
+<script>
+  // Toggle password visibility
+  const passwordInput = document.getElementById('password');
+  const togglePasswordIcon = document.getElementById('togglePassword');
+
+  togglePasswordIcon.addEventListener('click', () => {
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      togglePasswordIcon.style.fill = "#0074D9";
+    } else {
+      passwordInput.type = "password";
+      togglePasswordIcon.style.fill = "#b0b0b0";
+    }
+  });
+
+  // Toggle Manager/Donators active states
+  const toggleManager = document.getElementById('toggle-manager');
+  const toggleDonators = document.getElementById('toggle-donators');
+
+  toggleManager.addEventListener('click', () => {
+    toggleManager.classList.add('active');
+    toggleDonators.classList.remove('active');
+  });
+
+  toggleDonators.addEventListener('click', () => {
+    toggleDonators.classList.add('active');
+    toggleManager.classList.remove('active');
+  });
+
+  // Form submit dummy action
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // You can get active login type:
+    const loginType = toggleManager.classList.contains('active') ? 'Manager' : 'Donators';
+    const email = document.getElementById('email').value;
+    const password = passwordInput.value;
+    
+    // For demo, alert login info
+    alert(`Logging in as ${loginType}\nEmail: ${email}\nPassword: ${password}`);
+    // Implement your login logic here
+  });
+</script>
+
+</body>
+</html>

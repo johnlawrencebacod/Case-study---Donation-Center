@@ -1,0 +1,144 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and background */
+body {
+    font-family: 'Arial', sans-serif;
+    color: white;
+    line-height: 1.5;
+}
+
+/* Background image styling */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('path_to_your_image.jpg') no-repeat center center/cover;
+    filter: brightness(0.6); /* Darken to improve text readability */
+    z-index: -1;
+}
+
+/* Container for content to center and add padding */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header Style */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+header .logo img {
+    height: 50px;
+    width: 50px;
+}
+
+/* Navigation Menu */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #FFD700; /* Gold color on hover or active */
+}
+
+/* Page Main Content Layout */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-top: 140px; /* To avoid header overlap */
+}
+
+/* Left Text Section */
+.main-left {
+    flex: 1 1 40%;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* Right Text Section */
+.main-right {
+    flex: 1 1 50%;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: right;
+    line-height: 1.2;
+}
+
+/* Description Paragraph under right text */
+.main-right p {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 20px;
+    color: #ddd;
+    max-width: 450px;
+    float: right;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+    main {
+        flex-direction: column;
+    }
+
+    .main-left,
+    .main-right {
+        flex: 1 1 100%;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    .main-right p {
+        float: none;
+        margin: 15px auto 0;
+        max-width: 90%;
+        text-align: center;
+        font-size: 1rem;
+    }
+}
+
+/* Accessibility: make links more visible on focus */
+nav ul li a:focus {
+    outline: 2px solid #FFD700;
+    outline-offset: 2px;
+}
+

@@ -1,0 +1,133 @@
+<html>
+
+<head>
+<title>PCC Donation Center Login</title>
+<link rel="stylesheet" href="loginMA.css">
+<style>
+
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <div class="logo-circle">
+    <img src="c:\Donation System\pccima.png" alt="PCC Logo" />
+  </div>
+
+
+  <h2 class="login-title">Pasig Catholic College<br/>Donation Center</h2>
+
+
+  <div class="toggle-container">
+    <div id="toggle-manager" class="toggle-btn active">Manager</div>
+    <div id="toggle-donators" class="toggle-btn">Donators</div>
+  </div>
+
+
+  <form id="loginForm" autocomplete="off">
+    <div class="form-input">
+      <input type="email" id="email" placeholder="Email" required />
+    </div>
+    <div class="form-input" style="margin-bottom:5px;">
+      <input type="password" id="password" placeholder="Password" required />
+    </div>
+    <button type="submit">CONTINUE</button>
+     <button type="button" id="createAccountBtn"
+            style="width: 100%; margin-top: 15px; padding: 12px 0; border-radius: 50px; border: none; font-weight: 700; background-color: #ffcc00; color: black; cursor: pointer;">
+      Create Account
+    </button>
+  </form>
+
+</div>
+
+<script>
+
+const toggleManager = document.getElementById('toggle-manager');
+const toggleDonators = document.getElementById('toggle-donators');
+
+toggleManager.addEventListener('click', () => {
+    toggleManager.classList.add('active');
+    toggleDonators.classList.remove('active');
+    window.location.href = 'manager2.html';
+});
+
+toggleDonators.addEventListener('click', () => {
+    toggleDonators.classList.add('active');
+    toggleManager.classList.remove('active');
+    
+});
+
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const loginType = toggleDonators.classList.contains('active') ? 'Manager' : 'Donators';
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    alert(`Logging in as ${loginType}\nEmail: ${email}\nPassword: ${password}`);
+    
+});
+document.getElementById('createAccountBtn').addEventListener('click', () => {
+    window.location.href = 'CreateAcc.html'; 
+});
+
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const role = toggleManager.classList.contains('active') ? 'Manager' : 'Donator';
+
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password && u.role === role);
+
+    if (user) {
+        alert(`Login successful! Welcome ${user.username} (${user.role})`);
+     
+        if (role === 'Manager') {
+            window.location.href = 'manager-home.html'; 
+        } else {
+            window.location.href = 'donor-home.html'; 
+        }
+    } else {
+        alert('Invalid credentials or role. Please try again.');
+    }
+});
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const role = toggleManager.classList.contains('active') ? 'Manager' : 'Donator';
+
+
+    const user = users.find(u => 
+        u.email.toLowerCase() === email.toLowerCase() && 
+        u.password === password && 
+        u.role.toLowerCase() === role.toLowerCase()
+    );
+
+    if (user) {
+        alert(`Login successful! Welcome ${user.username} (${user.role})`);
+        
+       
+        localStorage.setItem('loggedInUser', JSON.stringify(user));
+        
+       
+        window.location.href = 'homepage.html'; 
+    } else {
+        alert('Invalid credentials or role. Please check and try again.');
+    }
+});
+
+</script>
+
+</body>
+</html>

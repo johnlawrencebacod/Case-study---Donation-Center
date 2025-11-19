@@ -1,0 +1,93 @@
+<html>
+
+<head>
+
+<title>Pasig Catholic College Donation Center</title>
+<link rel="stylesheet" href="DonationDes.css">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+ 
+     <img src="c:\Donation System\pccima.png" alt="PCC Logo" />
+
+    <h1>PASIG CATHOLIC COLLEGE DONATION CENTER</h1>
+
+    <p style="text-align:center;">
+        Managing donations, donors, items, and recipients for community service.
+    </p>
+
+    <!-- FORM -->
+    <form id="aidForm">
+        <label>Donor Name:</label>
+        <input type="text" id="donor" required>
+
+        <label>Item Donated:</label>
+        <input type="text" id="item" required>
+
+        <label>Recipient:</label>
+        <input type="text" id="recipient" required>
+
+        <button type="submit">Add Donation</button>
+    </form>
+
+    <!-- TABLE -->
+    <h2>Donation Records</h2>
+
+    <table id="donationTable">
+        <thead>
+            <tr>
+                <th>Donor</th>
+                <th>Item Donated</th>
+                <th>Recipient</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+</div>
+
+<script>
+/* Default data */
+let donations = [
+    { donor: "Alice", item: "Canned Goods", recipient: "Food Bank" },
+    { donor: "Bob", item: "Blankets", recipient: "Shelter" }
+];
+
+/* Render table */
+function updateTable() {
+    const body = document.getElementById("tableBody");
+    body.innerHTML = "";
+    
+    donations.forEach(d => {
+        body.innerHTML += `
+            <tr>
+                <td>${d.donor}</td>
+                <td>${d.item}</td>
+                <td>${d.recipient}</td>
+            </tr>
+        `;
+    });
+}
+
+/* Add new donation */
+document.getElementById("aidForm").addEventListener("submit", e => {
+    e.preventDefault();
+    donations.push({
+        donor: document.getElementById("donor").value,
+        item: document.getElementById("item").value,
+        recipient: document.getElementById("recipient").value
+    });
+
+    document.getElementById("aidForm").reset();
+    updateTable();
+});
+
+updateTable();
+</script>
+
+</body>
+</html>

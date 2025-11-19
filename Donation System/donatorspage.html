@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome - PCC Donation Center</title>
+<link rel="stylesheet" href="ASD.css">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom right, #004aad, #001933);
+        color: white;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(4px);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: white;
+        padding: 5px;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 15px;
+        padding: 6px 12px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+        color: #00aaff;
+    }
+
+    /* MAIN SECTION */
+    .welcome-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 100px;
+        padding-bottom: 80px;
+    }
+
+    .welcome-container h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    .welcome-container h2 {
+        font-size: 24px;
+        font-weight: 300;
+        opacity: 0.9;
+    }
+
+    .message-box {
+        margin-top: 25px;
+        width: 60%;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 25px;
+        border-radius: 12px;
+        font-size: 18px;
+        line-height: 1.6;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .continue-btn {
+        margin-top: 35px;
+        background: #00aaff;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .continue-btn:hover {
+        background: #0088cc;
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="c:\\Donation System\\pccima.png" alt="PCC Logo">
+        <span>Pasig Catholic College Donation Center</span>
+    </div>
+</header>
+
+<main class="welcome-container">
+    <h1>Welcome to PCC Donation Center!</h1>
+    <h2>Your account has been created successfully 🎉</h2>
+
+    <div class="message-box">
+        Thank you for joining our mission to help people in need.  
+        Every donation you make gives hope, changes lives, and builds brighter futures.  
+        We are happy to have you as part of our growing community of heroes.
+    </div>
+
+    <button class="continue-btn" onclick="goNext()">Donate now</button>
+</main>
+
+<script>
+function goNext() {
+    let user = JSON.parse(localStorage.getItem("loggedUser"));
+
+    if (!user) {
+        window.location.href = "user.html";
+        return;
+    }
+
+    if (user.role === "Manager") {
+        window.location.href = "manager2.html";
+    } else {
+        window.location.href = "donatorDonation.html";
+    }
+}
+</script>
+
+</body>
+</html>

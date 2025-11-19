@@ -1,0 +1,112 @@
+/* Reset and base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('your-background-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+/* Overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+/* Container */
+.content-container {
+    max-width: 900px;
+    margin: 50px auto 100px auto;
+    padding: 25px 40px;
+    background: rgba(0,0,0,0.55);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgb(0 0 0 / 0.7);
+}
+
+/* Header */
+.content-container h1 {
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Intro paragraph */
+.intro-text {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    color: #ccc;
+}
+
+/* Team section */
+.team-members {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 2;
+}
+
+.team-members h2 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Member info formatting */
+.team-member {
+    margin-bottom: 12px;
+}
+
+/* For name and role on separate lines with bold names */
+.team-member strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .content-container {
+        margin: 30px 20px 50px 20px;
+        padding: 20px 25px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}

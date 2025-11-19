@@ -1,0 +1,211 @@
+
+<html>
+<head>
+    <title>Pasig Catholic College Donation Center - Admin View</title>
+    <link rel="stylesheet" href="DonationDes.css">
+</head>
+<body>
+    <div class="wrapper">
+        <img src="pccima.png" alt="PCC Logo" style="display: block; margin: 0 auto; max-width: 150px;" />
+        
+        <h1>PASIG CATHOLIC COLLEGE DONATION CENTER</h1>
+        <p style="text-align: center;">
+            Managing donations, donors, items, and recipients for community service.
+        </p>
+        
+        <!-- Navigation -->
+        <div class="nav">
+            <a href="#.html"></a>
+        </div>
+        
+        <!-- TABLE -->
+        <h2>Donation Records</h2>
+        <table id="donationTable">
+            <thead>
+                <tr>
+                    <th>Donor</th>
+                    <th>Item Donated</th>
+                    <th>Recipient</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        
+        <!-- Hidden Edit Form -->
+        <div class="edit-form" id="editForm">
+            <h3>Edit Donation</h3>
+            <label for="editDonor">Donor Name:</label>
+            <input type="text" id="editDonor" required>
+            
+            <label for="editItem">Item Donated:</label>
+            <select id="editItem" required>
+                <option value="">Select an item</option>
+                <option value="Canned Goods">Canned Goods</option>
+                <option value="Blankets">Blankets</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Money">Money</option>
+                <option value="Books">Books</option>
+                <option value="Toys">Toys</option>
+                <option value="Medical Supplies">Medical Supplies</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="text" id="editCustomItem" placeholder="Specify custom item">
+            
+            <label for="editRecipient">Recipient:</label>
+            <select id="editRecipient" required>
+                <option value="">Select a recipient</option>
+                <option value="Food Bank">Food Bank</option>
+                <option value="Shelter">Shelter</option>
+                <option value="Orphanage">Orphanage</option>
+                <option value="School">School</option>
+                <option value="Hospital">Hospital</option>
+                <option value="Community Center">Community Center</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <label for="editDate">Date:</label>
+            <input type="date" id="editDate" required>
+            
+            <button type="button" onclick="saveEdit()">Save Changes</button>
+            <button type="button" onclick="cancelEdit()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Default data (will be overridden by localStorage if available)
+        let donations = [
+            { donor: "Alice", item: "Canned Goods", recipient: "Food Bank", date: "2023-10-01" },
+            { donor: "Bob", item: "Blankets", recipient: "Shelter", date: "2023-10-02" }
+        ];
+        let editIndex = -1; // Track which donation is being edited
+
+        // Load from localStorage on page load
+        function loadDonations() {
+            try {
+                const stored = localStorage.getItem('donations');
+                if (stored) {
+                    donations = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.warn('localStorage not available:', e);
+            }
+        }
+
+        // Save to localStorage
+        function saveDonations() {
+            try {
+                localStorage.setItem('donations', JSON.stringify(donations));
+            } catch (e) {
+                console.warn('Failed to save to localStorage:', e);
+            }
+        }
+
+        // Update table display
+        function updateTable() {
+            const body = document.getElementById("tableBody");
+            body.innerHTML = "";
+            
+            donations.forEach((d, index) => {
+                body.innerHTML += `
+                    <tr data-index="${index}">
+                        <td>${d.donor}</td>
+                        <td>${d.item}</td>
+                        <td>${d.recipient}</td>
+                        <td>${d.date}</td>
+                        <td>
+                            <button class="edit-btn" onclick="editDonation(${index})">Edit</button>
+                            <button class="delete-btn" onclick="deleteDonation(${index})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Edit donation
+        function editDonation(index) {
+            editIndex = index;
+            const d = donations[index];
+            document.getElementById("editDonor").value = d.donor;
+            document.getElementById("editRecipient").value = d.recipient;
+            document.getElementById("editDate").value = d.date;
+            
+            // Handle item: Check if it's in the list or custom
+            const itemSelect = document.getElementById("editItem");
+            const customInput = document.getElementById("editCustomItem");
+            const predefinedItems = ["Canned Goods", "Blankets", "Clothing", "Money", "Books", "Toys", "Medical Supplies"];
+            
+            if (predefinedItems.includes(d.item)) {
+                itemSelect.value = d.item;
+                customInput.style.display = "none";
+                customInput.value = "";
+            } else {
+                itemSelect.value = "Other";
+                customInput.style.display = "block";
+                customInput.value = d.item;
+            }
+            
+            document.getElementById("editForm").classList.add("active");
+        }
+
+        // Save edit
+        function saveEdit() {
+            const donor = document.getElementById("editDonor").value.trim();
+            const itemSelect = document.getElementById("editItem").value;
+            const customItem = document.getElementById("editCustomItem").value.trim();
+            const recipient = document.getElementById("editRecipient").value;
+            const date = document.getElementById("editDate").value;
+            
+            let item = itemSelect;
+            if (itemSelect === "Other") {
+                if (!customItem) {
+                    alert("Please specify the custom item!");
+                    return;
+                }
+                item = customItem;
+            }
+            
+            if (!donor || !item || !recipient || !date) {
+                alert("All fields are required!");
+                return;
+            }
+            
+            donations[editIndex] = { donor, item, recipient, date };
+            saveDonations();
+            updateTable();
+            cancelEdit();
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+            document.getElementById("editForm").classList.remove("active");
+            editIndex = -1;
+        }
+
+        // Delete donation
+        function deleteDonation(index) {
+            if (confirm("Are you sure you want to delete this donation?")) {
+                donations.splice(index, 1);
+                saveDonations();
+                updateTable();
+            }
+        }
+
+        // Toggle custom item in edit form
+        document.getElementById("editItem").addEventListener("change", function() {
+            const customInput = document.getElementById("editCustomItem");
+            if (this.value === "Other") {
+                customInput.style.display = "block";
+            } else {
+                customInput.style.display = "none";
+                customInput.value = "";
+            }
+        });
+
+        // Initialize
+        loadDonations();
+        updateTable();
+    </script>
+</body>
+</html>

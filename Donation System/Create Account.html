@@ -1,0 +1,76 @@
+
+<html>
+<html lang="en">
+<head>
+    <title> Create Account</title>
+    <link rel="stylesheet" href="loginPage.css">
+    <style>
+        /* Simple styles for the create account form */
+        .create-account-form input {
+            display: block;
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+        }
+        .create-account-form button {
+            padding: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><center>PCC Donation Center</center></h1>
+    </div>
+    <div class="login-container">
+        <div class="login-form">
+            <h2>Create New Account</h2>
+            <form class="create-account-form" id="createAccountForm">
+                <input type="text" id="newUsername" placeholder="New Username" required>
+                <input type="password" id="newPassword" placeholder="New Password" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <p id="createMessage"></p>
+            <p><a href="loginfile.html">Back to Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Get or initialize users from localStorage
+        let users = JSON.parse(localStorage.getItem('users')) || [
+            { username: 'Donationaadd', password: 'password123' } // Default admin account
+        ];
+
+        // Create account functionality
+        document.getElementById('createAccountForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const newUsername = document.getElementById('newUsername').value.trim();
+            const newPassword = document.getElementById('newPassword').value.trim();
+            const createMessage = document.getElementById('createMessage');
+
+            if (!newUsername || !newPassword) {
+                createMessage.textContent = 'Please fill in both fields.';
+                return;
+            }
+
+            // Check if username already exists
+            const existingUser = users.find(user => user.username === newUsername);
+            if (existingUser) {
+                createMessage.textContent = 'Username already exists.';
+                return;
+            }
+
+            // Add new user
+            users.push({ username: newUsername, password: newPassword });
+            localStorage.setItem('users', JSON.stringify(users));
+            createMessage.textContent = 'Account created successfully! Redirecting to login...';
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            // Redirect to login after a short delay
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
